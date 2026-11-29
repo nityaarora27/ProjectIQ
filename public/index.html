@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProjectIQ</title>
+<style>
+:root{--mist:#f4ecdc;--sky:#e8dcc4;--haze:#c9b99a;--deep:#111;--ink:#111;--mut:#6b6150;--card:#fbf7ec;--line:#d9ccb2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#f7f0e1,#eadfc8)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.land{background:#111;color:#f4ecdc;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px}
+.brand{font:600 clamp(48px,11vw,96px)/1 Georgia,"Iowan Old Style",serif;letter-spacing:-.02em;margin:0}
+.brand i{font-style:normal;color:var(--deep)}
+.hey{font:italic 400 clamp(24px,4vw,34px) Georgia,serif;margin:0;color:var(--ink)}
+.tag{margin:-14px 0 0;color:var(--mut);max-width:36ch}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:9px 20px;transition:background .2s,color .2s}
+button:hover{background:rgba(11,15,20,.07)}
+.btn,button.p{background:var(--ink);color:var(--mist)}.btn:hover,button.p:hover{background:#2e2a22}
+.btn.lg{padding:13px 38px;font-size:16px}.land .btn{background:#f4ecdc;color:#111;border-color:#f4ecdc}.land .btn:hover{background:#e3d6bb}.land .tag{color:#b8ad96}.land .hey{color:#f4ecdc}.land .brand i{color:#c9b99a}
+button:disabled{opacity:.5;cursor:wait}
+.modal{position:fixed;inset:0;background:rgba(11,15,20,.35);display:grid;place-items:center;padding:16px;z-index:9}
+.modal[hidden],[hidden]{display:none!important}
+.box{background:var(--card);border-radius:20px;padding:26px;width:min(400px,100%)}
+.box h2{font:600 24px Georgia,serif;margin:0 0 12px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:#f6efde;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:5px 0}
+textarea{min-height:150px;resize:vertical}
+.err{color:#a3261f;min-height:20px;font-size:14px}
+.sw{display:flex;gap:6px;margin-bottom:10px}.sw button{flex:1;padding:7px}.sw .on{background:var(--ink);color:var(--mist)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 20px;background:rgba(244,236,220,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .brand{font-size:26px}header nav{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+nav button{border-color:transparent}nav button.on{background:var(--ink);color:var(--mist)}
+main{max-width:920px;margin:0 auto;padding:24px 16px 70px}
+h2.hi{font:italic 400 34px Georgia,serif;margin:6px 0 2px}
+h3{font:600 18px Georgia,serif;margin:20px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.mut{color:var(--mut)}
+.list .item{display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer;flex-wrap:wrap}
+.list .item:hover{background:#fffdf6}
+.chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 11px;margin:3px 4px 0 0;font-size:13px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0}.tabs button{white-space:nowrap;border-color:var(--line)}.tabs .on{background:var(--ink);color:var(--mist)}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.st{flex:1 1 190px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.st .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--mist);font-size:12px;margin-right:6px}
+.ar{align-self:center;color:var(--deep);font-size:20px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+.tag2{font-size:12px;border-radius:7px;padding:1px 8px;margin-right:6px;background:var(--sky)}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;text-align:left;border-top:1px solid var(--line)}
+.md h2,.md h3{font-family:Georgia,serif}.md code{background:#ece2cc;padding:1px 5px;border-radius:5px}.md pre{background:#ece2cc;padding:10px;border-radius:10px;overflow-x:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>input,.row>select{flex:1 1 180px;width:auto}
+svg text{font:12px system-ui;fill:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+pre{background:#ece2cc;padding:10px;border-radius:10px;overflow-x:auto;font-size:13px}code{font-size:.92em}
+</style></head><body>
+
+<section class="land" id="land">
+  <h1 class="brand">Project<i>IQ</i></h1>
+  <p class="hey">Hey there!</p>
+  <p class="tag">Make sense of every project you’ve built!</p>
+  <button class="btn lg" id="start">Get started</button>
+</section>
+
+
+<div id="app" hidden>
+  <header><span class="brand">Project<i>IQ</i></span>
+    <nav id="nav"><button data-v="work" class="on">New project</button><button data-v="prev">Previous projects</button><button data-v="grow">Growth map</button></nav><span class="mut" id="mode" style="font-size:13px"></span></header>
+  <main id="main"></main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let view="work",cur=null,tab="summary";
+const api=async(p,o={})=>{const r=await fetch("/api"+p,{method:o.method||"GET",headers:{"content-type":"application/json"},body:o.body?JSON.stringify(o.body):undefined});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Request failed");return j};
+
+/* start */
+let CFG={provider:"ollama"},prefill="",prog="";
+const LBL={ollama:"Local AI (Ollama)",groq:"Groq",gemini:"Gemini",openai:"OpenAI",anthropic:"Anthropic"};
+$("#start").onclick=async()=>{try{CFG=await api("/config")}catch{}$("#land").hidden=true;$("#app").hidden=false;view="work";cur=null;render()};
+$("#nav").onclick=e=>{const v=e.target.dataset.v;if(v){view=v;cur=null;render()}};
+
+/* helpers */
+const md=t=>{const o=[];let c=false,l=false;const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`(.+?)`/g,"<code>$1</code>");
+ for(const r of t.split("\n")){if(r.startsWith("```")){o.push(c?"</pre>":"<pre>");c=!c;continue}if(c){o.push(esc(r)+"\n");continue}let m;
+  if(m=r.match(/^(#{1,3})\s+(.*)/)){if(l){o.push("</ul>");l=false}o.push(`<h${m[1].length+1}>${inl(m[2])}</h${m[1].length+1}>`)}
+  else if(m=r.match(/^\s*[-*]\s+(.*)/)){if(!l){o.push("<ul>");l=true}o.push(`<li>${inl(m[1])}</li>`)}
+  else{if(l){o.push("</ul>");l=false}if(r.trim())o.push(`<p>${inl(r)}</p>`)}}if(l)o.push("</ul>");return o.join("")};
+const L=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+const fmt=d=>new Date(d).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+const busy=async(btn,fn)=>{const old=btn.textContent;btn.disabled=true;const t0=Date.now(),tick=()=>btn.textContent="Working… "+Math.round((Date.now()-t0)/1000)+"s"+prog,iv=setInterval(tick,1000);tick();const e=$("#pe");if(e)e.textContent="";
+ try{await fn()}catch(x){const e2=$("#pe")||$("#ne");if(e2)e2.textContent=x.message}clearInterval(iv);btn.disabled=false;btn.textContent=old};
+
+
+const qHtml=(qs,tag)=>(qs||[]).map((x,i)=>`<details><summary>${x.topic&&x.topic!=="General"?`<span class="tag2">${esc(x.topic)}</span>`:""}<span class="tag2">${esc(x.level)}</span>${i+1}. ${esc(x.q)}</summary><p class="mut"><b>Tests:</b> ${esc(x.why)}</p><p>${esc(x.answer)}</p></details>`).join("");
+const sumHtml=d=>`<div class="card"><p>${esc(d.overview||"")}</p>${d.difficulty?`<span class="chip">${esc(d.difficulty)}</span>`:""}${d.complexity!=null?`<span class="chip">Complexity ${esc(d.complexity)}/100</span>`:""}
+ ${d.stages?.length?`<h3>How it’s built and how it runs</h3><div class="flow">${d.stages.map((s,i)=>(i?'<span class="ar">→</span>':"")+`<div class="st"><b><span class="n">${i+1}</span>${esc(s.name)}</b><div class="mut">${esc(s.detail)}</div>${(s.tools||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`).join("")}</div><div class="chip" style="display:block;text-align:center;border-style:dashed">↺ Test, learn, loop back and improve earlier stages</div>`:""}
+ ${d.connections?.length?`<h3>What’s connected</h3><div class="tbl"><table><tr><th>From</th><th>To</th><th>How</th></tr>${d.connections.map(c=>`<tr><td>${esc(c.from)}</td><td>${esc(c.to)}</td><td>${esc(c.how)}</td></tr>`).join("")}</table></div>`:""}
+ ${d.concepts?.length?`<h3>Concepts to learn first <span class="mut" style="font-size:13px;font-family:system-ui">(click one for full notes)</span></h3>${d.concepts.map(c=>`<button class="chip" data-topic="${esc(c)}" style="cursor:pointer">${esc(c)}</button>`).join("")}`:""}
+ ${d.rebuild_steps?.length?`<h3>Build a similar project yourself</h3><ol>${L(d.rebuild_steps)}</ol>`:""}
+ ${d.key_details?.length?`<h3>Important details</h3><ul>${L(d.key_details)}</ul>`:""}${d.gaps?.length?`<h3>Unclear or missing</h3><ul>${L(d.gaps)}</ul>`:""}</div>`;
+const impHtml=a=>(a||[]).map(x=>`<details><summary><span class="tag2">Impact: ${esc(x.impact)}</span><span class="tag2">Effort: ${esc(x.effort)}</span>${esc(x.title)}</summary><p><b>Why:</b> ${esc(x.why)}</p><p><b>How:</b> ${esc(x.how)}</p></details>`).join("");
+/* views */
+async function render(){
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==view));$("#mode").textContent=(LBL[CFG.provider]||CFG.provider)+(CFG.model?" · "+CFG.model:"");
+ const m=$("#main");
+ const bn=CFG.ready===false?`<div class="card" style="border-color:#000"><b>One-time setup needed.</b> ${esc(CFG.hint)}</div>`:"";
+ const tip=CFG.ready&&CFG.provider==="ollama"?`<p class="mut" style="font-size:13px;margin:0 0 8px">Tip: a free Groq key makes answers arrive in seconds instead of minutes (see README).</p>`:"";
+ const hi=bn+tip+`<h2 class="hi">Hey there!</h2>`;
+ if(cur)return project(m);
+ if(view=="work"){m.innerHTML=hi+`<p class="mut">Understand any project. Paste a public GitHub link, or paste its code, README or notes.</p>
+  <div class="card"><input id="pu" placeholder="GitHub link, e.g. https://github.com/owner/repo"><p class="mut" style="margin:12px 0 0">Or paste the project yourself:</p><input id="pn" placeholder="Project name (optional with a GitHub link)"><textarea id="pc" placeholder="Paste code, README or a description…"></textarea><div class="row" style="align-items:center"><button class="p" id="sp">Add project</button><span class="err" id="ne"></span></div></div>`;
+  $("#sp").onclick=e=>busy(e.target,async()=>{cur=await api("/projects",{method:"POST",body:{url:$("#pu").value,name:$("#pn").value,context:$("#pc").value}});tab="summary";render();if(CFG.ready)setTimeout(()=>{const b=$("#rn");if(b)b.click()},60)})}
+ else if(view=="prev"){const ps=await api("/projects");
+  m.innerHTML=hi+`<h3>Previous projects</h3>`+(ps.length?`<div class="list">`+ps.map(p=>`<div class="card item" data-id="${p.id}"><div><b>${esc(p.name)}</b><div class="mut">${fmt(p.createdAt)}</div></div><div>${p.done.map(d=>`<span class="chip">${d}</span>`).join("")}${p.complexity!=null?`<span class="chip">Complexity ${p.complexity}</span>`:""}</div></div>`).join("")+`</div>`:`<div class="card mut">No projects yet. Add your first one under New project.</div>`);
+  m.querySelectorAll(".item").forEach(i=>i.onclick=async()=>{cur=await api("/projects/"+i.dataset.id);tab="summary";render()})}
+ else growth(m,hi)}
+
+async function growth(m,hi){const g=await api("/growth");
+ const T=g.timeline,W=700,H=220,pad=34,pts=T.map((t,i)=>({x:pad+(T.length>1?i*(W-2*pad)/(T.length-1):(W-2*pad)/2),y:t.complexity==null?null:H-pad-(t.complexity/100)*(H-2*pad),t}));
+ const line=pts.filter(p=>p.y!=null).map(p=>p.x+","+p.y).join(" ");
+ const sk=Object.entries(g.skills).sort((a,b)=>b[1]-a[1]);
+ m.innerHTML=hi+`<h3>Growth map</h3>
+ <div class="card"><b>Level: ${g.level}</b> <span class="mut">· ${g.projects} projects · average difficulty ${g.avg} · ${g.notes} study notes</span></div>
+ <div class="card"><b>Difficulty of the projects you’ve explored</b><div class="tbl"><svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:420px">
+  ${[0,50,100].map(v=>{const y=H-pad-(v/100)*(H-2*pad);return `<line x1="${pad}" x2="${W-pad}" y1="${y}" y2="${y}" stroke="#d9ccb2"/><text x="4" y="${y+4}">${v}</text>`}).join("")}
+  <polyline points="${line}" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+  ${pts.map(p=>p.y==null?`<text x="${p.x}" y="${H-10}" text-anchor="middle">${esc(p.t.name.slice(0,12))} (not analyzed yet)</text>`:`<circle cx="${p.x}" cy="${p.y}" r="6" fill="#0b0f14"><title>${esc(p.t.name)}: ${p.t.complexity}</title></circle><text x="${p.x}" y="${H-10}" text-anchor="middle">${esc(p.t.name.slice(0,12))}</text>`).join("")}</svg></div>
+  ${T.length?`<p class="mut">Generate a project summary to add a project to the line.</p>`:`<p class="mut">Your map starts with your first project.</p>`}</div>
+ <div class="card"><b>Skills and concepts you’re building</b><div style="margin-top:8px">${sk.length?sk.map(([k,n])=>`<span class="chip" style="font-size:${13+n*3}px">${esc(k)}${n>1?" ×"+n:""}</span>`).join(""):`<span class="mut">Skills and concepts appear after you generate a summary or study a topic.</span>`}</div></div>`}
+
+function project(m){const r=cur.results,ins=cur.instant||{};
+ const chips=a=>(a||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join("");
+ const instHtml=(ins.stack?.length||ins.languages?.length||ins.files?.length)?`<div class="card"><b>Instant analysis</b> <span class="mut">· read straight from the code, no AI needed</span>
+  ${ins.languages?.length?`<h3>Languages</h3>${ins.languages.map(l=>`<span class="chip">${esc(l.name)} · ${l.files} files</span>`).join("")}`:""}
+  ${ins.stack?.length?`<h3>Detected stack</h3>${chips(ins.stack)}`:""}
+  ${ins.layers?.length?`<h3>Project layers</h3><div class="flow">${ins.layers.map((l,i)=>(i?'<span class="ar">→</span>':"")+`<div class="st"><b>${esc(l.name)}</b><div class="mut">${l.count} file${l.count>1?"s":""}</div>${l.files.map(f=>`<div style="font-size:12px;word-break:break-all"><code>${esc(f)}</code></div>`).join("")}</div>`).join("")}</div>`:""}
+  ${ins.run?.length?`<h3>How to run it</h3><pre>${esc(ins.run.join("\n"))}</pre>`:""}
+  ${ins.files?.length?`<h3>Key files</h3><div class="tbl"><table><tr><th>File</th><th>What it does</th></tr>${ins.files.map(f=>`<tr><td><code>${esc(f.path)}</code></td><td>${esc(f.purpose)}</td></tr>`).join("")}</table></div>`:""}</div>`:"";
+ m.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><div><button id="bk">Back</button></div><button id="del">Delete project</button></div>
+ <h2 class="hi">${esc(cur.name)}</h2><span class="mut">${fmt(cur.createdAt)}${cur.sourceUrl?` · <a href="${esc(cur.sourceUrl)}" target="_blank" rel="noopener">${esc(cur.sourceUrl.replace("https://github.com/",""))}</a>`:""}</span>
+ <div class="tabs">${[["summary","Project summary"],["interview","Interview prep"],["improve","Improvements"],["learn","Learn a topic"]].map(([k,v])=>`<button data-t="${k}" class="${tab==k?"on":""}">${v}</button>`).join("")}</div><div id="pane"></div>`;
+ $("#bk").onclick=()=>{cur=null;render()};
+ $("#del").onclick=async()=>{if(confirm("Delete this project?")){await api("/projects/"+cur.id,{method:"DELETE"});cur=null;view="prev";render()}};
+ m.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;project(m)});
+ const run=(label)=>`<div class="row" style="align-items:center"><button class="p" id="rn">${label}</button><span class="err" id="pe"></span></div>`;
+ const doRun=async(mode,extra={})=>{const pid=cur.id,{job}=await api(`/projects/${pid}/analyze`,{method:"POST",body:{mode,...extra}});
+  for(;;){await new Promise(r=>setTimeout(r,900));if(!cur||cur.id!==pid){prog="";return}
+   const j=await api("/jobs/"+job);prog=j.chars?` · ${j.chars} characters written`:"";if(j.partial&&$("#live"))$("#live").innerHTML=Array.isArray(j.partial)?qHtml(j.partial):sumHtml(j.partial);
+   if(j.status==="done"){cur=await api("/projects/"+pid);prog="";project(m);return}
+   if(j.status==="error"){prog="";throw new Error(j.error)}}};
+ const go=mode=>e=>busy(e.target,()=>doRun(mode));
+ const P=$("#pane");
+ if(tab=="summary"){const d=r.summary;P.innerHTML=run(d?"Regenerate explanation":"Explain with AI")+`<div id="live"></div>`+(d?sumHtml(d):"")+instHtml;$("#rn").onclick=go("summary");P.querySelectorAll("[data-topic]").forEach(b=>b.onclick=()=>{prefill=b.dataset.topic;tab="learn";project(m)})}
+ else if(tab=="interview"){const d=r.interview;P.innerHTML=`<div class="card"><b>Instant question bank</b> <span class="mut">· ready with no waiting, tailored to the stack found in this project. Tap a question to see a model answer.</span></div>`+qHtml(cur.bank)+`<h3>Project-specific questions from AI</h3>`+run(d?"Regenerate with AI":"Add project-specific questions with AI")+`<div id="live"></div>`+(d?qHtml(d.questions):"");$("#rn").onclick=go("interview")}
+ else if(tab=="improve"){const d=r.improve;P.innerHTML=((cur.checkup||[]).length?`<div class="card"><b>Instant checkup</b> <span class="mut">· automatic checks on the repository, no waiting</span></div>`+impHtml(cur.checkup):"")+run(d?"Re-run AI review":"Add AI review")+(d?`<div class="card"><b>Maturity score: ${d.score}/100</b><h3>Honest view</h3><p>${esc(d.honest_view)}</p><h3>Strengths</h3><ul>${L(d.strengths)}</ul><h3>Weaknesses</h3><ul>${L(d.weaknesses)}</ul></div>`+d.improvements.map(x=>`<details><summary><span class="tag2">Impact: ${esc(x.impact)}</span><span class="tag2">Effort: ${esc(x.effort)}</span>${esc(x.title)}</summary><p><b>Why:</b> ${esc(x.why)}</p><p><b>How:</b> ${esc(x.how)}</p></details>`).join(""):"");$("#rn").onclick=go("improve")}
+ else{P.innerHTML=`<div class="card"><div class="row"><input id="tp" value="${esc(prefill)}" placeholder="Any topic you don’t understand, e.g. REST API, SQL joins"><select id="lv"><option>Basic to advanced</option><option>Only the basics</option><option>Advanced deep-dive</option></select><button class="p" id="rn">Explain</button></div><span class="err" id="pe"></span></div>`+
+  cur.notes.map(n=>`<div class="card md"><div class="mut">${esc(n.topic)} · ${fmt(n.at)}</div>${md(n.text)}</div>`).join("");
+  prefill="";$("#rn").onclick=e=>busy(e.target,()=>doRun("learn",{topic:$("#tp").value,level:$("#lv").value}))}}
+
+</script></body></html>
