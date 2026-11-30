@@ -1,3 +1,18 @@
+# ProjectIQ 
+## Make sense of every project you've built!
+
+Ever opened someone else's repository and had no idea where to start?
+Paste a GitHub link and ProjectIQ explains it like a patient mentor.
+
+| ⚡ **Instant analysis** | Languages, stack, layers, key files and how to run it, with no AI wait |
+| 🗺️ **Project summary** | A visual build cycle, concepts to learn first, steps to build something similar |
+| 🎤 **Interview prep** | An instant question bank with model answers, plus AI questions that stream in live |
+| 🛠️ **Honest review** | An automatic checkup (tests, CI, README) plus an AI review with real improvements |
+| 📚 **Learn any topic** | Full notes from basics to advanced, using the project as the example |
+| 🌱 **Growth map** | Previous projects and the skills you've built, saved in SQLite |
+
+**Why it's fast:** facts come straight from the code. The AI only receives a short digest and streams its answer. If one AI hits its limit, the next takes over: Groq → Gemini → local Ollama.
+
 # ProjectIQ
 Make sense of every project you've built! ProjectIQ explains other people's projects for people learning to build: paste a public GitHub link (or code / README / notes) and get a summary with a visual build cycle, key files, concepts to learn, tricky interview questions, an honest review with improvements, and full notes on any topic you don't understand. Past projects and a growth map are saved in a SQLite database. No sign-in.
 
